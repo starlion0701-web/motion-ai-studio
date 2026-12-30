@@ -1,0 +1,24 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+*sa-key*.json
+*service-account*.json
+.clasprc.json
+
+# Node / Frontend
+client/node_modules/
+client/dist/
+npm-debug.log*
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
