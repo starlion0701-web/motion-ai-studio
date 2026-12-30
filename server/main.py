@@ -34,8 +34,9 @@ from gemini_generator import (
 from image_generator import generate_studio_image
 from url_analyzer import analyze_reference_url
 
-# Load root workspace .env (shared across ai_project without duplicating secrets)
-ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
+# Load root workspace .env locally when present (in Cloud Run, env vars are injected directly)
+_resolved_parents = Path(__file__).resolve().parents
+ROOT_ENV = (_resolved_parents[2] / ".env") if len(_resolved_parents) > 2 else Path(".env")
 if ROOT_ENV.exists():
     load_dotenv(ROOT_ENV)
 else:
